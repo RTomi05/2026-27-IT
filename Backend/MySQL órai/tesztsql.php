@@ -10,8 +10,11 @@
 		<label for="adat">Írj be valamit</label>
 		<input type="text" name="adat" id="adat">
 		<input type="submit" name="kuldes" id="kuldes">
+		<input type="submit" name="cancel" id="cancel" value="Mégse">
 	</form>
 <?php
+	$elsoAdat="";
+	$elsoId="";
 	$conn = new mysqli("localhost", "root", "", "proba2026");
 if(isset($_POST["adat"]))
 	{
@@ -44,6 +47,9 @@ if(isset($_POST["adat"]))
 			$sql = "SELECT * FROM probaadat WHERE id=" . $conn -> escape_string($_POST["edit"]);
 			$result = $conn -> query($sql);
 			$row = $result -> fetch_row();
+			var_dump($row);
+			$elsoAdat = $row[1];
+			$elsoId = $row[0];
 		}
 
 	//adatok kigyűjtése

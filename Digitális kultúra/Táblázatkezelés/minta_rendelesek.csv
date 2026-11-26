@@ -1,0 +1,11 @@
+﻿Rendelés_ID;Dátum;Ügyfél_neve;Város;Termék;Kategória;Mennyiség;Egységár_Ft;Összesen_Ft
+ORD-1001;2026-11-02;Kovács Anna;Budapest;Vezeték nélküli egér;Periféria;2;8500;17000
+ORD-1002;2026-11-03;Nagy Péter;Debrecen;Mechanikus billentyűzet;Periféria;1;24900;24900
+ORD-1003;2026-11-05;Szabó Eszter;Szeged;"27"" IPS Monitor";Kijelző;1;79900;79900
+ORD-1004;2026-11-08;Tóth Gábor;Pécs;USB-C dokkoló;Kiegészítő;3;14500;43500
+ORD-1005;2026-11-10;Horváth Zsófia;Győr;Zajszűrős fejhallgató;Audió;1;38000;38000
+ORD-1006;2026-11-12;Varga László;Miskolc;Webkamera Full HD;Periféria;2;12900;25800
+ORD-1007;2026-11-15;Kiss Katalin;Székesfehérvár;Laptop állvány;Kiegészítő;4;6500;26000
+ORD-1008;2026-11-18;Molnár Balázs;Kecskemét;Külső SSD 1TB;Adattárolás;2;31500;63000
+ORD-1009;2026-11-21;Farkas Réka;Nyíregyháza;Bluetooth hangszóró;Audió;1;19500;19500
+ORD-1010;2026-11-24;Balogh Tamás;Nagyatád;Ergonomikus egérpad;Kiegészítő;5;3200;16000
