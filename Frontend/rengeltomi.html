@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Layout Bootstrap 5.x-szel</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+</head>
+<body>
+	<div class="container">
+		<div class="row">
+			<header class="col-lg-12 bg-primary text-white text-center p-4 fw-bold border col-sm-12">FEJLÉC</header>
+		</div>
+
+		<div class="row">
+			<nav class="col-lg-12 bg-secondary text-white text-center p-3 fw-bold border col-sm-12">NAVIGÁCIÓ</nav>
+		</div>
+
+		<div class="row d-flex flex-wrap-reverse">
+			<div class="col-lg-4 col-md-12 col-sm-12 d-flex flex-column">
+				<aside class="col-lg-12 bg-success text-white text-center p-5 fw-bold border flex-grow-1">ROVATOK</aside>
+				<aside class="col-lg-12 col-md-12 bg-warning text-center p-5 fw-bold border flex-grow-1">HIRDETÉS</aside>
+			</div>
+			<section class="col-lg-8">
+				<main class="col-lg-12 col-md-12 col-sm-12 text-center p-5 fw-bold">VEZÉRCIKK</main>
+				<div class="row">
+					<article class="col-lg-6 col-md-6 bg-info text-center p-5 fw-bold border">CIKK 1</article>
+					<article class="col-lg-6 col-md-6 bg-info text-center p-5 fw-bold border ">CIKK 2</article>
+				</div>
+				<div class="row">
+					<article class="col-4 bg-secondary text-white text-center p-4 fw-bold border">HÍR 1</article>
+					<article class="col-4 bg-secondary text-white text-center p-4 fw-bold border">HÍR 2</article>
+					<article class="col-4 bg-secondary text-white text-center p-4 fw-bold border">HÍR 3</article>
+				</div>
+			</section>
+		</div>
+
+		<div class="row">
+			<footer class="bg-dark text-white text-center p-4 fw-bold border">LÁBLÉC</footer>
+		</div>
+	</div>
+</body>
+</html>
