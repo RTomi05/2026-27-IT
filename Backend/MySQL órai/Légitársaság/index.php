@@ -22,7 +22,7 @@ function layout($cim,$leiras,$feladatMegoldas)
 <body>
     <div class="container-fluid">
         <header class="row bg-dark text-white">
-            <h1>Légitársaság</h1>
+            <h1><a class="nav-link" href="legitarsasag.pdf" target="_blank">Légitársaság</a></h1>
         </header>
 <div class="row">
 <nav class="navbar navbar-expand-lg navbar-light bg-light">
@@ -63,7 +63,7 @@ function layout($cim,$leiras,$feladatMegoldas)
             <article class="col-12">'.$feladatMegoldas.'</article>
         </main>
         <footer class="row bg-dark text-white">
-           Tomi &copy; 2026. 11. 30.
+           Tomi &copy; 2026. 11. 30. - 2026. 12. 03.
         </footer>
     </div>
 </body>
@@ -77,47 +77,40 @@ function router()
     {
 		case 1:
         default:
-            $cim = "Adatbázis betöltése";
+            $cim = "";
             $leiras = "";
             $feladatMegoldas = betoltes();
             break;
         case 2:
             $cim = "2. feladat";
-            $leiras = "";
+            $leiras = "<h6>Sorolja fel lekérdezés segítségével ábécérendben azokat a városokat, amelyekből közvetlen járattal lehet Budapestre utazni!</h6>";
             $feladatMegoldas = feladat2();
             break;
         case 3:
             $cim = "3. feladat";
-            $leiras = "";
+            $leiras = "<h6>Készítsen lekérdezést, amely megadja azokat a városokat, ahova Pozsonyból indulva valamelyik járaton még van szabad hely! A városok neve csak egyszer jelenjen meg a listában!</h6>";
             $feladatMegoldas = feladat3();
             break;
         case 4:
             $cim = "4. feladat";
-            $leiras = "";
+            $leiras = "<h6>Készítsen lekérdezést, amely megadja azt a várost és indulási időpontot, ahova és amikor a legkorábban indul járat Budapestről!</h6>";
             $feladatMegoldas = feladat4();
             break;
         case 5:
             $cim = "5. feladat";
-            $leiras = "";
+            $leiras = "<h6>Sorolja fel a Bécsből Londonba közlekedő járatokat! Lekérdezéssel adja meg a járatok azonosítóját, az indulási időt és a szabad helyek számát! A listát a szabad helyek száma szerint növekvően jelenítse meg!</h6>";
             $feladatMegoldas = feladat5();
             break;
         case 6:
             $cim = "6. feladat";
-            $leiras = "";
+            $leiras = "<h6>Készítsen lekérdezést, amely meghatározza, hogy Dubrovnikból a legrövidebb utazási idővel hova lehet repülni a légitársaság járataival! A célállomás nevét jelenítse meg!</h6>";
             $feladatMegoldas = feladat6();
             break;
         case 7:
             $cim = "7. feladat";
-            $leiras = "";
+            $leiras = "<h6>Adja meg lekérdezés segítségével azokat a városokat, amelyekből induló gépekre összesen 2000-nél több utas számára van foglalás a légitársaságnál! A város nevét és az utasok számát jelenítse meg!</h6>";
             $feladatMegoldas = feladat7();
             break;
-        case 8:
-            $cim = "8. feladat";
-            $leiras = "";
-            $feladatMegoldas = feladat8();
-            break;
-            
-
     }
 
     return layout($cim,$leiras,$feladatMegoldas);
@@ -638,10 +631,10 @@ ALTER TABLE `utvonal`
 	if ($conn->connect_error) {
   		die("Connection failed: " . $conn->connect_error);
 	}
-	echo "Connected successfully";
+	//echo "Connected successfully";
 	if ($conn->multi_query($sqlek) === TRUE)
 	{
-		return "Adatbázis létrehozva";
+		return "<h3>Adatbázis létrehozva</h3>";
 		//echo "New record created successfully";
 	}
 	else
@@ -655,43 +648,236 @@ ALTER TABLE `utvonal`
 
 function feladat2()
 {
-	$conn = new mysqli($config["server"],$config["username"],$config["password"]);
-	$content = "";
-	$sqlek = "SELECT honnan FROM utvonal WHERE hova = 'Budapest' ORDER BY honnan;";
-	if($conn->query($sqlek) === TRUE)
-		{
-			
-		}
+    global $config;
+    $conn = new mysqli($config["host"], $config["user"], $config["password"], $config["database"]);
+    
+    if ($conn->connect_error) {
+        return "Kapcsolódási hiba: " . $conn->connect_error;
+    }
+
+    $content = "";
+    $sqlek = "SELECT honnan FROM utvonal WHERE hova = 'Budapest' ORDER BY honnan;";
+    $result = $conn->query($sqlek);
+
+    if ($result) {
+        $content .= "<table class='table table-striped'>";
+        $content .= "<thead>";
+        $content .= "<tr><th>Indulás helye</th></tr>";
+        $content .= "</thead>";
+        $content .= "<tbody>";
+
+        while ($row = $result->fetch_row()) {
+            foreach ($row as $data) {
+                $content .= "<tr>";
+                $content .= "<td>$data</td>";
+                $content .= "</tr>";
+            }
+        }
+
+        $content .= "</tbody>";
+        $content .= "</table>";
+    }
+	else {
+        $content = "Hiba a lekérdezésben: " . $conn->error;
+    }
+
+    $conn->close();
+    return $content;
 }
 
 function feladat3()
 {
+	global $config;
+    $conn = new mysqli($config["host"], $config["user"], $config["password"], $config["database"]);
+    
+    if ($conn->connect_error) {
+        return "Kapcsolódási hiba: " . $conn->connect_error;
+    }
 
+    $content = "";
+	$sqlek = "SELECT DISTINCT hova FROM utvonal INNER JOIN kapcsolo ON kapcsolo.utvonalid = utvonal.id INNER JOIN jarat ON jarat.id = kapcsolo.jaratid WHERE honnan = 'Pozsony' AND foglalt < utasmax;";
+    $result = $conn->query($sqlek);
+
+    if ($result) {
+        $content .= "<table class='table table-striped'>";
+        $content .= "<thead>";
+        $content .= "<tr><th>Hova</th></tr>";
+        $content .= "</thead>";
+        $content .= "<tbody>";
+
+        while ($row = $result->fetch_row()) {
+            foreach ($row as $data) {
+                $content .= "<tr>";
+                $content .= "<td>$data</td>";
+                $content .= "</tr>";
+            }
+        }
+
+        $content .= "</tbody>";
+        $content .= "</table>";
+    }
+	else {
+        $content = "Hiba a lekérdezésben: " . $conn->error;
+    }
+
+    $conn->close();
+    return $content;
 }
 
 
 function feladat4()
 {
+	global $config;
+    $conn = new mysqli($config["host"], $config["user"], $config["password"], $config["database"]);
+    
+    if ($conn->connect_error) {
+        return "Kapcsolódási hiba: " . $conn->connect_error;
+    }
 
+    $content = "";
+	$sqlek = "SELECT hova, indul FROM utvonal INNER JOIN kapcsolo ON kapcsolo.utvonalid = utvonal.id INNER JOIN jarat ON jarat.id = kapcsolo.jaratid WHERE honnan = 'Budapest' ORDER BY indul LIMIT 1;";
+    $result = $conn->query($sqlek);
+
+    if ($result) {
+        $content .= "<table class='table table-striped'>";
+        $content .= "<thead>";
+        $content .= "<tr><th>Város</th><th>Időpont</th></tr>";
+        $content .= "</thead>";
+        $content .= "<tbody>";
+
+        while ($row = $result->fetch_row()) {
+		$content .= "<tr>";
+		
+		foreach ($row as $data) {
+			$content .= "<td>$data</td>";
+		}
+		
+		$content .= "</tr>";
+		}
+
+        $content .= "</tbody>";
+        $content .= "</table>";
+    }
+	else {
+        $content = "Hiba a lekérdezésben: " . $conn->error;
+    }
+
+    $conn->close();
+    return $content;
 }
 
 function feladat5()
 {
+	global $config;
+	$conn = new mysqli($config["host"], $config["user"], $config["password"], $config["database"]);
 
+	if ($conn->connect_error) {
+		return "Kapcsolódási hiba: " . $conn->connect_error;
+	}
+
+	$content = "";
+	$sqlek = "SELECT jarat.id, indul, utasmax-foglalt as 'szabad helyek száma' FROM jarat INNER JOIN kapcsolo ON kapcsolo.jaratid = jarat.id INNER JOIN utvonal ON kapcsolo.utvonalid = utvonal.id WHERE honnan = 'Bécs' AND hova = 'London' ORDER BY utasmax-foglalt;";
+	$result = $conn->query($sqlek);
+
+	if ($result) {
+		$content .= "<table class='table table-striped'>";
+		$content .= "<thead>";
+		$content .= "<tr><th>Járat ID</th><th>Indulási idő</th><th>Szabad helyek száma</th></tr>";
+		$content .= "</thead>";
+		$content .= "<tbody>";
+
+		while ($row = $result->fetch_row()) {
+			$content .= "<tr>";
+			foreach ($row as $data) {
+				$content .= "<td>$data</td>";
+			}
+			$content .= "</tr>";
+		}
+
+		$content .= "</tbody>";
+		$content .= "</table>";
+	} else {
+		$content = "Hiba a lekérdezésben: " . $conn->error;
+	}
+
+	$conn->close();
+	return $content;
 }
 
 function feladat6()
 {
+	global $config;
+    $conn = new mysqli($config["host"], $config["user"], $config["password"], $config["database"]);
+    
+    if ($conn->connect_error) {
+        return "Kapcsolódási hiba: " . $conn->connect_error;
+    }
 
+    $content = "";
+    $sqlek = "SELECT hova FROM utvonal INNER JOIN kapcsolo ON kapcsolo.utvonalid = utvonal.id INNER JOIN jarat ON jarat.id = kapcsolo.jaratid WHERE honnan = 'Dubrovnik' ORDER BY erkezik-indul LIMIT 1;";
+    $result = $conn->query($sqlek);
+
+    if ($result) {
+        $content .= "<table class='table table-striped'>";
+        $content .= "<thead>";
+        $content .= "<tr><th>Célállomás neve</th></tr>";
+        $content .= "</thead>";
+        $content .= "<tbody>";
+
+        while ($row = $result->fetch_row()) {
+            foreach ($row as $data) {
+                $content .= "<tr>";
+                $content .= "<td>$data</td>";
+                $content .= "</tr>";
+            }
+        }
+
+        $content .= "</tbody>";
+        $content .= "</table>";
+    }
+	else {
+        $content = "Hiba a lekérdezésben: " . $conn->error;
+    }
+
+    $conn->close();
+    return $content;
 }
 
 function feladat7()
 {
+	global $config;
+	$conn = new mysqli($config["host"], $config["user"], $config["password"], $config["database"]);
 
-}
+	if ($conn->connect_error) {
+		return "Kapcsolódási hiba: " . $conn->connect_error;
+	}
 
-function feladat8()
-{
+	$content = "";
+	$sqlek = "SELECT honnan, SUM(foglalt) FROM utvonal INNER JOIN kapcsolo ON kapcsolo.utvonalid = utvonal.id INNER JOIN jarat ON jarat.id = kapcsolo.jaratid GROUP BY honnan HAVING SUM(foglalt) > 2000;";
+	$result = $conn->query($sqlek);
 
+	if ($result) {
+		$content .= "<table class='table table-striped'>";
+		$content .= "<thead>";
+		$content .= "<tr><th>Város</th><th>Utasok száma</th></tr>";
+		$content .= "</thead>";
+		$content .= "<tbody>";
+
+		while ($row = $result->fetch_row()) {
+			$content .= "<tr>";
+			foreach ($row as $data) {
+				$content .= "<td>$data</td>";
+			}
+			$content .= "</tr>";
+		}
+
+		$content .= "</tbody>";
+		$content .= "</table>";
+	} else {
+		$content = "Hiba a lekérdezésben: " . $conn->error;
+	}
+
+	$conn->close();
+	return $content;
 }
 ?>
