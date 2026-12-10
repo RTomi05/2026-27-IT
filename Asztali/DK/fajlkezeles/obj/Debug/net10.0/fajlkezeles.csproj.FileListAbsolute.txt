@@ -1,0 +1,16 @@
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\fajlkezeles\bin\Debug\net10.0\fajlkezeles.exe
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\fajlkezeles\bin\Debug\net10.0\fajlkezeles.deps.json
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\fajlkezeles\bin\Debug\net10.0\fajlkezeles.runtimeconfig.json
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\fajlkezeles\bin\Debug\net10.0\fajlkezeles.dll
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\fajlkezeles\bin\Debug\net10.0\fajlkezeles.pdb
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\fajlkezeles\obj\Debug\net10.0\fajlkezeles.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\fajlkezeles\obj\Debug\net10.0\fajlkezeles.AssemblyInfoInputs.cache
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\fajlkezeles\obj\Debug\net10.0\fajlkezeles.AssemblyInfo.cs
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\fajlkezeles\obj\Debug\net10.0\fajlkezeles.csproj.CoreCompileInputs.cache
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\fajlkezeles\obj\Debug\net10.0\fajlkezeles.sourcelink.json
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\fajlkezeles\obj\Debug\net10.0\fajlkezeles.dll
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\fajlkezeles\obj\Debug\net10.0\refint\fajlkezeles.dll
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\fajlkezeles\obj\Debug\net10.0\fajlkezeles.pdb
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\fajlkezeles\obj\Debug\net10.0\fajlkezeles.genruntimeconfig.cache
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\fajlkezeles\obj\Debug\net10.0\ref\fajlkezeles.dll
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\fajlkezeles\obj\Debug\net10.0\fajlkeze.4C46414A.Up2Date

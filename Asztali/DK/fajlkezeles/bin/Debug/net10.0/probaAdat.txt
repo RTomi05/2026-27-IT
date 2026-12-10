@@ -1,0 +1,5 @@
+Nev;Pontszam
+Anna;82
+Bence;45
+Csaba;91
+Dani;78

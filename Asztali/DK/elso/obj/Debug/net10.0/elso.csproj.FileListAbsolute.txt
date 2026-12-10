@@ -1,0 +1,16 @@
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\elso\bin\Debug\net10.0\elso.exe
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\elso\bin\Debug\net10.0\elso.deps.json
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\elso\bin\Debug\net10.0\elso.runtimeconfig.json
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\elso\bin\Debug\net10.0\elso.dll
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\elso\bin\Debug\net10.0\elso.pdb
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\elso\obj\Debug\net10.0\elso.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\elso\obj\Debug\net10.0\elso.AssemblyInfoInputs.cache
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\elso\obj\Debug\net10.0\elso.AssemblyInfo.cs
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\elso\obj\Debug\net10.0\elso.csproj.CoreCompileInputs.cache
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\elso\obj\Debug\net10.0\elso.sourcelink.json
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\elso\obj\Debug\net10.0\elso.dll
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\elso\obj\Debug\net10.0\refint\elso.dll
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\elso\obj\Debug\net10.0\elso.pdb
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\elso\obj\Debug\net10.0\elso.genruntimeconfig.cache
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\elso\obj\Debug\net10.0\ref\elso.dll
+C:\Users\Tomi\source\repos\2026-27-IT\Asztali\DK\elso\obj\Debug\net10.0\elso.csproj.Up2Date
