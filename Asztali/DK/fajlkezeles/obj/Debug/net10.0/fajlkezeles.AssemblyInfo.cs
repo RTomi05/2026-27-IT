@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("fajlkezeles")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+88479cca3c70914080afae2453975dbeb3ce205f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3c751c644a902e97fe1026c8d6b184bd4f4872c3")]
 [assembly: System.Reflection.AssemblyProductAttribute("fajlkezeles")]
 [assembly: System.Reflection.AssemblyTitleAttribute("fajlkezeles")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
